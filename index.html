@@ -1,0 +1,765 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BLUE BITE | Peça seu Doce</title>
+  <!-- Fonte Google Fonts: Poppins -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <!-- Tailwind CSS via CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            brand: {
+              blue: '#00357a',
+              blueDark: '#002659',
+              blueLight: '#0c4ca3',
+              cream: '#ffe7c2',
+              creamSoft: '#fff4e0',
+              bg: '#fffdf9',
+            }
+          },
+          fontFamily: {
+            sans: ['Poppins', 'sans-serif'],
+          },
+          boxShadow: {
+            card: '0 4px 20px -2px rgba(0, 53, 122, 0.06)',
+            cardHover: '0 10px 28px -4px rgba(0, 53, 122, 0.12)',
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    html {
+      scroll-behavior: smooth;
+      font-family: 'Poppins', sans-serif;
+    }
+    body {
+      background-color: #fffdf9;
+      color: #00357a;
+    }
+    /* Animação do drawer lateral */
+    .drawer-backdrop {
+      transition: opacity 0.25s ease;
+    }
+    .drawer-panel {
+      transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    /* Esconder scrollbar nas abas horizontais */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+    /* Animação sutil de pulso no selo "Aberto" */
+    @keyframes pulseDot {
+      0%, 100% { transform: scale(1); opacity: 1; }
+      50% { transform: scale(1.35); opacity: 0.6; }
+    }
+    .pulse-dot {
+      animation: pulseDot 2s infinite ease-in-out;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col antialiased selection:bg-brand-cream selection:text-brand-blue">
+
+  <!-- Cabeçalho / Hero Banner Compacto e Moderno -->
+  <header class="bg-brand-blue text-brand-cream relative overflow-hidden">
+    <!-- Detalhe decorativo sutil ao fundo -->
+    <div class="pointer-events-none absolute -top-24 -right-24 w-72 h-72 rounded-full bg-brand-blueLight/40 blur-3xl"></div>
+    <div class="pointer-events-none absolute -bottom-20 -left-20 w-60 h-60 rounded-full bg-brand-cream/10 blur-3xl"></div>
+
+    <div class="relative max-w-4xl mx-auto px-5 py-7 sm:py-9 flex flex-col sm:flex-row items-center gap-5 sm:gap-7">
+      <!-- Logo SVG Donut Mordido com Estrelinhas -->
+      <div class="w-24 h-24 sm:w-28 sm:h-28 shrink-0 bg-brand-blueDark/60 rounded-3xl p-2 border border-brand-cream/20 shadow-lg flex items-center justify-center">
+        <svg viewBox="0 0 220 200" fill="none" xmlns="http://www.w3.org/2000/svg" class="w-full h-full">
+          <!-- Estrelinha maior -->
+          <path d="M62 12 C62 28, 70 36, 86 36 C70 36, 62 44, 62 60 C62 44, 54 36, 38 36 C54 36, 62 28, 62 12 Z" fill="#ffe7c2"/>
+          <!-- Estrelinha menor -->
+          <path d="M32 52 C32 61, 36 65, 45 65 C36 65, 32 69, 32 78 C32 69, 28 65, 19 65 C28 65, 32 61, 32 52 Z" fill="#ffe7c2"/>
+          <defs>
+            <mask id="donut-bite-v2">
+              <rect x="0" y="0" width="220" height="200" fill="white"/>
+              <circle cx="70" cy="64" r="24" fill="black"/>
+              <circle cx="52" cy="84" r="20" fill="black"/>
+              <circle cx="92" cy="52" r="18" fill="black"/>
+              <circle cx="118" cy="112" r="25" fill="black"/>
+            </mask>
+          </defs>
+          <g mask="url(#donut-bite-v2)">
+            <circle cx="118" cy="112" r="70" fill="none" stroke="#ffe7c2" stroke-width="6"/>
+            <path d="M40 40 H196 V128 C190 120, 178 122, 176 135 C174 150, 158 150, 156 136 C154 126, 142 126, 140 144 C138 162, 120 162, 118 144 C116 132, 104 132, 102 146 C100 160, 82 158, 80 142 C78 130, 64 130, 62 142 L40 142 Z" fill="#ffe7c2"/>
+            <!-- Granulados -->
+            <rect x="112" y="54" width="14" height="5" rx="2.5" transform="rotate(-18 112 54)" fill="#00357a"/>
+            <rect x="138" y="58" width="13" height="5" rx="2.5" transform="rotate(32 138 58)" fill="#00357a"/>
+            <rect x="158" y="84" width="13" height="5" rx="2.5" transform="rotate(-25 158 84)" fill="#00357a"/>
+            <rect x="148" y="100" width="12" height="5" rx="2.5" transform="rotate(28 148 100)" fill="#00357a"/>
+            <rect x="166" y="104" width="12" height="5" rx="2.5" transform="rotate(15 166 104)" fill="#00357a"/>
+            <rect x="108" y="70" width="13" height="5" rx="2.5" transform="rotate(35 108 70)" fill="#00357a"/>
+            <rect x="128" y="74" width="13" height="5" rx="2.5" transform="rotate(-22 128 74)" fill="#00357a"/>
+            <rect x="90" y="82" width="12" height="5" rx="2.5" transform="rotate(-15 90 82)" fill="#00357a"/>
+            <rect x="74" y="104" width="13" height="5" rx="2.5" transform="rotate(32 74 104)" fill="#00357a"/>
+            <rect x="64" y="118" width="12" height="5" rx="2.5" transform="rotate(-28 64 118)" fill="#00357a"/>
+            <rect x="144" y="78" width="12" height="5" rx="2.5" transform="rotate(20 144 78)" fill="#00357a"/>
+          </g>
+        </svg>
+      </div>
+
+      <!-- Informações da Loja -->
+      <div class="text-center sm:text-left flex-1">
+        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-brand-cream/15 border border-brand-cream/30 text-brand-cream text-[11px] font-semibold uppercase tracking-wider mb-2">
+          <span class="w-2 h-2 rounded-full bg-emerald-400 pulse-dot"></span>
+          Aberto para pedidos
+        </div>
+        <h1 class="text-3xl sm:text-4xl font-extrabold tracking-[0.14em] text-brand-cream leading-tight">
+          BLUE BITE
+        </h1>
+        <p class="mt-1 text-sm text-brand-cream/85 max-w-md">
+          Doces artesanais feitos com carinho para o seu dia
+        </p>
+      </div>
+
+      <!-- Atalho Desktop para o Carrinho -->
+      <button onclick="openCartDrawer()"
+              class="hidden sm:inline-flex items-center gap-2.5 bg-brand-cream text-brand-blue px-4 py-2.5 rounded-2xl font-bold text-sm shadow-md hover:bg-brand-creamSoft active:scale-95 transition-all">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"/>
+        </svg>
+        <span>Sacola</span>
+        <span id="header-cart-badge" class="bg-brand-blue text-brand-cream text-xs font-bold px-2 py-0.5 rounded-full">0</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Barra de Navegação por Abas / Categorias (Sticky) -->
+  <nav class="sticky top-0 z-20 bg-white/90 backdrop-blur-md border-b border-brand-blue/10 shadow-sm">
+    <div class="max-w-4xl mx-auto px-4 py-3 flex items-center gap-2 overflow-x-auto no-scrollbar" id="category-tabs">
+      <!-- Renderizado via JS -->
+    </div>
+  </nav>
+
+  <!-- Vitrine de Produtos -->
+  <main class="flex-1 w-full max-w-4xl mx-auto px-4 sm:px-5 py-7 sm:py-9 pb-28">
+    <!-- Título dinâmico da seção / filtro -->
+    <div class="flex items-center justify-between mb-5">
+      <div>
+        <h2 id="active-section-title" class="text-xl sm:text-2xl font-extrabold text-brand-blue">
+          Nosso Cardápio
+        </h2>
+        <p id="active-section-subtitle" class="text-xs sm:text-sm text-brand-blue/65">
+          Escolha seus doces favoritos e receba direto no seu setor
+        </p>
+      </div>
+      <span id="product-count" class="text-xs font-semibold bg-brand-cream text-brand-blue px-3 py-1 rounded-full">
+        9 itens
+      </span>
+    </div>
+
+    <!-- Grade de Cards (1 coluna no mobile, 2 colunas no desktop) -->
+    <div id="products-grid" class="grid grid-cols-1 md:grid-cols-2 gap-4">
+      <!-- Renderizado dinamicamente via JS -->
+    </div>
+  </main>
+
+  <!-- Rodapé Azul -->
+  <footer class="bg-brand-blue text-brand-cream mt-auto">
+    <div class="max-w-4xl mx-auto px-5 py-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-center sm:text-left">
+      <div>
+        <p class="font-extrabold tracking-[0.16em] text-lg">BLUE BITE</p>
+        <p class="text-xs text-brand-cream/75 mt-0.5">Confeitaria artesanal • Pedidos no trabalho</p>
+      </div>
+      <a href="https://wa.me/5511984023758" target="_blank" rel="noopener noreferrer"
+         class="inline-flex items-center gap-2 bg-brand-cream/15 hover:bg-brand-cream hover:text-brand-blue border border-brand-cream/30 px-4 py-2 rounded-full text-xs sm:text-sm font-semibold transition-all">
+        <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24">
+          <path d="M20.52 3.48A11.86 11.86 0 0012.06 0C5.47 0 .1 5.37.1 11.96c0 2.11.55 4.17 1.6 5.99L0 24l6.22-1.63a11.9 11.9 0 005.84 1.5h.01c6.59 0 11.96-5.37 11.96-11.96 0-3.2-1.25-6.2-3.51-8.43zM12.06 21.85h-.01a9.86 9.86 0 01-5.03-1.38l-.36-.21-3.69.97.99-3.6-.24-.37a9.87 9.87 0 01-1.51-5.3c0-5.45 4.43-9.88 9.88-9.88 2.64 0 5.12 1.03 6.99 2.9a9.82 9.82 0 012.89 6.99c0 5.45-4.43 9.88-9.91 9.88zm5.42-7.4c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.07-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.22 3.08c.15.2 2.1 3.21 5.09 4.5.71.31 1.26.49 1.69.63.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2.01-1.42.25-.7.25-1.3.17-1.42-.07-.12-.27-.2-.57-.35z"/>
+        </svg>
+        WhatsApp: (11) 98402-3758
+      </a>
+    </div>
+  </footer>
+
+  <!-- Barra Inferior Fixa do Carrinho (aparece quando há itens) -->
+  <div id="bottom-cart-bar" class="fixed bottom-4 left-0 right-0 z-30 px-4 pointer-events-none transition-all duration-300 translate-y-28 opacity-0">
+    <div class="max-w-4xl mx-auto pointer-events-auto">
+      <button onclick="openCartDrawer()"
+              class="w-full bg-brand-blue text-brand-cream rounded-2xl px-5 py-3.5 shadow-2xl shadow-brand-blue/35 flex items-center justify-between hover:bg-brand-blueDark active:scale-[0.99] transition-all border border-brand-cream/25">
+        <div class="flex items-center gap-3">
+          <span id="bottom-cart-count" class="bg-brand-cream text-brand-blue text-xs font-extrabold w-7 h-7 rounded-full flex items-center justify-center">
+            0
+          </span>
+          <span class="font-bold text-sm sm:text-base tracking-wide">
+            Ver sacola e pedir
+          </span>
+        </div>
+        <span id="bottom-cart-total" class="font-extrabold text-base sm:text-lg text-brand-cream">
+          R$ 0,00
+        </span>
+      </button>
+    </div>
+  </div>
+
+  <!-- Painel Lateral do Carrinho (Drawer / Off-canvas) -->
+  <div id="cart-drawer" class="fixed inset-0 z-50 hidden">
+    <!-- Fundo escurecido -->
+    <div id="drawer-backdrop" onclick="closeCartDrawer()" class="drawer-backdrop absolute inset-0 bg-brand-blueDark/50 backdrop-blur-xs opacity-0"></div>
+
+    <!-- Painel direito -->
+    <aside id="drawer-panel" class="drawer-panel absolute top-0 right-0 h-full w-full max-w-md bg-white shadow-2xl flex flex-col translate-x-full">
+      <!-- Topo do Drawer -->
+      <div class="px-6 py-4 bg-brand-blue text-brand-cream flex items-center justify-between shrink-0">
+        <div>
+          <h2 class="text-lg font-bold tracking-wide">Sua Sacola</h2>
+          <p class="text-xs text-brand-cream/75">Finalize seu pedido em segundos</p>
+        </div>
+        <button onclick="closeCartDrawer()" aria-label="Fechar sacola"
+                class="w-9 h-9 rounded-full bg-brand-cream/15 hover:bg-brand-cream hover:text-brand-blue flex items-center justify-center transition-colors">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/>
+          </svg>
+        </button>
+      </div>
+
+      <!-- Conteúdo Rolável -->
+      <div class="flex-1 overflow-y-auto px-6 py-5 space-y-6">
+        <!-- Estado vazio -->
+        <div id="empty-cart-state" class="hidden py-12 text-center">
+          <div class="w-16 h-16 mx-auto mb-3 rounded-2xl bg-brand-cream/60 flex items-center justify-center text-brand-blue">
+            <svg class="w-8 h-8" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"/>
+            </svg>
+          </div>
+          <p class="font-bold text-brand-blue">Sua sacola está vazia</p>
+          <p class="text-xs text-brand-blue/60 mt-1">Adicione alguns doces deliciosos do cardápio!</p>
+        </div>
+
+        <!-- Lista de Itens + Formulário -->
+        <div id="filled-cart-state" class="space-y-6">
+          <!-- Itens -->
+          <section>
+            <div class="flex items-center justify-between mb-3">
+              <h3 class="text-xs font-bold uppercase tracking-wider text-brand-blue/65">Itens escolhidos</h3>
+              <button onclick="clearCart()" class="text-xs font-semibold text-red-600 hover:underline">Limpar</button>
+            </div>
+            <div id="drawer-items-list" class="space-y-2.5">
+              <!-- Preenchido via JS -->
+            </div>
+            <div class="mt-4 pt-3 border-t border-brand-blue/10 flex items-center justify-between">
+              <span class="text-sm font-medium text-brand-blue/80">Subtotal</span>
+              <span id="drawer-subtotal" class="text-xl font-extrabold text-brand-blue">R$ 0,00</span>
+            </div>
+          </section>
+
+          <!-- Dados de Entrega -->
+          <section class="space-y-3">
+            <h3 class="text-xs font-bold uppercase tracking-wider text-brand-blue/65">Onde entregamos?</h3>
+            <div>
+              <label for="order-name" class="block text-xs font-semibold text-brand-blue mb-1">Seu nome *</label>
+              <input id="order-name" type="text" placeholder="Ex: Lucas Mendes"
+                     class="w-full rounded-xl border border-brand-blue/20 bg-brand-bg px-3.5 py-2.5 text-sm text-brand-blue placeholder-brand-blue/35 focus:outline-none focus:border-brand-blue focus:ring-2 focus:ring-brand-blue/10 transition-all">
+            </div>
+            <div>
+              <label for="order-location" class="block text-xs font-semibold text-brand-blue mb-1">Setor / Mesa *</label>
+              <input id="order-location" type="text" placeholder="Ex: Comercial - Mesa 14"
+                     class="w-full rounded-xl border border-brand-blue/20 bg-brand-bg px-3.5 py-2.5 text-sm text-brand-blue placeholder-brand-blue/35 focus:outline-none focus:border-brand-blue focus:ring-2 focus:ring-brand-blue/10 transition-all">
+            </div>
+          </section>
+
+          <!-- Pagamento -->
+          <section class="space-y-3">
+            <h3 class="text-xs font-bold uppercase tracking-wider text-brand-blue/65">Forma de pagamento</h3>
+            <div class="grid grid-cols-3 gap-2">
+              <label class="cursor-pointer">
+                <input type="radio" name="pay-method" value="Pix" checked onchange="togglePixPanel()" class="peer hidden">
+                <div class="rounded-xl border border-brand-blue/20 py-2.5 px-2 text-center text-xs font-bold text-brand-blue transition-all peer-checked:bg-brand-blue peer-checked:text-brand-cream peer-checked:border-brand-blue">
+                  Pix
+                </div>
+              </label>
+              <label class="cursor-pointer">
+                <input type="radio" name="pay-method" value="Dinheiro" onchange="togglePixPanel()" class="peer hidden">
+                <div class="rounded-xl border border-brand-blue/20 py-2.5 px-2 text-center text-xs font-bold text-brand-blue transition-all peer-checked:bg-brand-blue peer-checked:text-brand-cream peer-checked:border-brand-blue">
+                  Dinheiro
+                </div>
+              </label>
+              <label class="cursor-pointer">
+                <input type="radio" name="pay-method" value="Cartão na entrega" onchange="togglePixPanel()" class="peer hidden">
+                <div class="rounded-xl border border-brand-blue/20 py-2.5 px-2 text-center text-xs font-bold text-brand-blue transition-all peer-checked:bg-brand-blue peer-checked:text-brand-cream peer-checked:border-brand-blue">
+                  Cartão
+                </div>
+              </label>
+            </div>
+
+            <!-- Box Chave Pix -->
+            <div id="pix-panel" class="rounded-2xl bg-brand-creamSoft border border-brand-cream p-4 space-y-2.5">
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-bold text-brand-blue">Chave Pix (Celular)</span>
+                <span class="text-[11px] font-semibold bg-brand-blue/10 text-brand-blue px-2 py-0.5 rounded-full">Pagamento rápido</span>
+              </div>
+              <div class="flex items-center justify-between gap-2 bg-white rounded-xl border border-brand-blue/15 px-3 py-2">
+                <span class="font-bold text-sm text-brand-blue tracking-wide select-all">11984023758</span>
+                <button type="button" id="copy-pix-btn" onclick="copyPix()"
+                        class="bg-brand-blue text-brand-cream text-xs font-bold px-3 py-1.5 rounded-lg hover:bg-brand-blueDark active:scale-95 transition-all shrink-0">
+                  Copiar chave Pix
+                </button>
+              </div>
+              <p class="text-[11px] text-brand-blue/70 leading-relaxed">
+                Envie o comprovante junto com a mensagem do pedido no WhatsApp.
+              </p>
+            </div>
+          </section>
+
+          <!-- Erro de validação -->
+          <div id="validation-error" class="hidden rounded-xl bg-red-50 border border-red-200 text-red-700 text-xs font-semibold px-3.5 py-2.5">
+            Preencha seu nome e setor/mesa para continuar.
+          </div>
+        </div>
+      </div>
+
+      <!-- Rodapé Fixo do Drawer -->
+      <div id="drawer-footer" class="p-5 border-t border-brand-blue/10 bg-white shrink-0">
+        <button onclick="sendOrderToWhatsApp()"
+                class="w-full bg-brand-blue text-brand-cream font-bold text-sm sm:text-base py-3.5 rounded-2xl shadow-lg shadow-brand-blue/25 hover:bg-brand-blueDark active:scale-[0.99] transition-all flex items-center justify-center gap-2.5">
+          <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24">
+            <path d="M20.52 3.48A11.86 11.86 0 0012.06 0C5.47 0 .1 5.37.1 11.96c0 2.11.55 4.17 1.6 5.99L0 24l6.22-1.63a11.9 11.9 0 005.84 1.5h.01c6.59 0 11.96-5.37 11.96-11.96 0-3.2-1.25-6.2-3.51-8.43zM12.06 21.85h-.01a9.86 9.86 0 01-5.03-1.38l-.36-.21-3.69.97.99-3.6-.24-.37a9.87 9.87 0 01-1.51-5.3c0-5.45 4.43-9.88 9.88-9.88 2.64 0 5.12 1.03 6.99 2.9a9.82 9.82 0 012.89 6.99c0 5.45-4.43 9.88-9.91 9.88zm5.42-7.4c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.07-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.22 3.08c.15.2 2.1 3.21 5.09 4.5.71.31 1.26.49 1.69.63.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2.01-1.42.25-.7.25-1.3.17-1.42-.07-.12-.27-.2-.57-.35z"/>
+          </svg>
+          Enviar pedido no WhatsApp
+        </button>
+      </div>
+    </aside>
+  </div>
+
+  <!-- Toast de Feedback -->
+  <div id="toast" class="fixed top-5 left-1/2 -translate-x-1/2 z-[60] bg-brand-blue text-brand-cream text-xs sm:text-sm font-semibold px-5 py-2.5 rounded-full shadow-xl border border-brand-cream/25 opacity-0 pointer-events-none transition-all duration-300 -translate-y-3">
+    Chave Pix copiada!
+  </div>
+
+  <script>
+    // Configurações da loja
+    const WHATSAPP_NUMBER = '5511984023758';
+    const PIX_KEY = '11984023758';
+
+    // Categorias das abas
+    const CATEGORIES = [
+      { id: 'todos', label: 'Todos' },
+      { id: 'cones', label: 'Cones' },
+      { id: 'palha', label: 'Palha Italiana' },
+      { id: 'brownies', label: 'Brownies' }
+    ];
+
+    // Catálogo completo de doces
+    const PRODUCTS = [
+      // CONES
+      {
+        id: 'cone-brigadeiro',
+        category: 'cones',
+        badge: 'Cone',
+        name: 'Brigadeiro',
+        desc: 'Casquinha crocante banhada e recheada com brigadeiro cremoso.',
+        price: 4.20
+      },
+      {
+        id: 'cone-ninho',
+        category: 'cones',
+        badge: 'Cone',
+        name: 'Ninho',
+        desc: 'Recheio aveludado de leite Ninho em cone crocante.',
+        price: 3.80
+      },
+      {
+        id: 'cone-prestigio',
+        category: 'cones',
+        badge: 'Cone',
+        name: 'Prestígio',
+        desc: 'Combinação clássica de coco molhadinho e chocolate.',
+        price: 5.00
+      },
+      {
+        id: 'cone-limao',
+        category: 'cones',
+        badge: 'Cone',
+        name: 'Torta de Limão',
+        desc: 'Creme cítrico refrescante com toque de biscoito.',
+        price: 4.00
+      },
+      // PALHA ITALIANA
+      {
+        id: 'palha-brigadeiro',
+        category: 'palha',
+        badge: 'Palha Italiana',
+        name: 'Brigadeiro',
+        desc: 'Brigadeiro gourmet com pedacinhos crocantes de biscoito.',
+        price: 8.50
+      },
+      {
+        id: 'palha-ninho',
+        category: 'palha',
+        badge: 'Palha Italiana',
+        name: 'Ninho',
+        desc: 'Massa macia de leite Ninho envolvida com biscoito.',
+        price: 9.00
+      },
+      // BROWNIES
+      {
+        id: 'brownie-brigadeiro',
+        category: 'brownies',
+        badge: 'Brownie',
+        name: 'Brigadeiro',
+        desc: 'Brownie molhadinho coberto com brigadeiro tradicional.',
+        price: 3.50
+      },
+      {
+        id: 'brownie-ninho',
+        category: 'brownies',
+        badge: 'Brownie',
+        name: 'Ninho',
+        desc: 'Massa intensa de chocolate com cobertura de Ninho.',
+        price: 4.80
+      },
+      {
+        id: 'brownie-casadinho',
+        category: 'brownies',
+        badge: 'Brownie',
+        name: 'Casadinho',
+        desc: 'O melhor dos dois mundos: Ninho e Brigadeiro juntos.',
+        price: 4.00
+      }
+    ];
+
+    // Estado da aplicação
+    let activeCategory = 'todos';
+    const cart = {};
+
+    // Ícone minimalista por categoria
+    function getCategoryIcon(category) {
+      if (category === 'cones') {
+        return `<svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M12 21L6.5 9.5a5.5 5.5 0 1111 0L12 21z"/>
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M7.5 11.5h9"/>
+                </svg>`;
+      }
+      if (category === 'palha') {
+        return `<svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                  <rect x="4" y="6" width="16" height="12" rx="3"/>
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M8 10h8M8 14h5"/>
+                </svg>`;
+      }
+      return `<svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M5 10l7-5 7 5v8a2 2 0 01-2 2H7a2 2 0 01-2-2v-8z"/>
+                <path stroke-linecap="round" stroke-linejoin="round" d="M5 11l7 4 7-4"/>
+              </svg>`;
+    }
+
+    // Formatação em Real (BRL)
+    function formatBRL(value) {
+      return value.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
+    }
+
+    // Renderizar abas de filtro
+    function renderTabs() {
+      const container = document.getElementById('category-tabs');
+      container.innerHTML = CATEGORIES.map(cat => {
+        const isActive = activeCategory === cat.id;
+        return `
+          <button type="button"
+                  onclick="selectCategory('${cat.id}')"
+                  class="px-4 py-2 rounded-full text-xs sm:text-sm font-semibold whitespace-nowrap transition-all ${
+                    isActive
+                      ? 'bg-brand-blue text-brand-cream shadow-sm'
+                      : 'bg-brand-cream/40 text-brand-blue hover:bg-brand-cream'
+                  }">
+            ${cat.label}
+          </button>
+        `;
+      }).join('');
+    }
+
+    // Selecionar categoria
+    function selectCategory(catId) {
+      activeCategory = catId;
+      const catObj = CATEGORIES.find(c => c.id === catId);
+      document.getElementById('active-section-title').textContent =
+        catId === 'todos' ? 'Nosso Cardápio' : catObj.label;
+
+      renderTabs();
+      renderProducts();
+    }
+
+    // Renderizar grade de produtos
+    function renderProducts() {
+      const grid = document.getElementById('products-grid');
+      const filtered = activeCategory === 'todos'
+        ? PRODUCTS
+        : PRODUCTS.filter(p => p.category === activeCategory);
+
+      document.getElementById('product-count').textContent =
+        `${filtered.length} ${filtered.length === 1 ? 'item' : 'itens'}`;
+
+      grid.innerHTML = filtered.map(product => {
+        const qty = cart[product.id] || 0;
+        const actionHTML = qty === 0
+          ? `<button type="button" onclick="updateCart('${product.id}', 1)"
+                     class="bg-brand-blue text-brand-cream text-xs sm:text-sm font-semibold px-4 py-2 rounded-xl hover:bg-brand-blueDark active:scale-95 transition-all shadow-sm">
+               Adicionar
+             </button>`
+          : `<div class="inline-flex items-center bg-brand-blue text-brand-cream rounded-xl p-1 gap-2 shadow-sm">
+               <button type="button" onclick="updateCart('${product.id}', -1)" aria-label="Remover"
+                       class="w-7 h-7 rounded-lg bg-brand-cream/15 hover:bg-brand-cream hover:text-brand-blue font-bold text-base flex items-center justify-center transition-colors">
+                 −
+               </button>
+               <span class="min-w-[1.25rem] text-center text-sm font-bold">${qty}</span>
+               <button type="button" onclick="updateCart('${product.id}', 1)" aria-label="Adicionar"
+                       class="w-7 h-7 rounded-lg bg-brand-cream text-brand-blue hover:bg-brand-creamSoft font-bold text-base flex items-center justify-center transition-colors">
+                 +
+               </button>
+             </div>`;
+
+        return `
+          <article class="bg-white rounded-2xl p-4 sm:p-5 border border-brand-blue/10 shadow-card hover:shadow-cardHover transition-all flex flex-col justify-between gap-4">
+            <div class="flex items-start gap-3.5">
+              <!-- Ícone minimalista em bege e azul -->
+              <div class="w-12 h-12 rounded-2xl bg-brand-cream text-brand-blue flex items-center justify-center shrink-0">
+                ${getCategoryIcon(product.category)}
+              </div>
+              <div class="min-w-0 flex-1">
+                <span class="inline-block text-[10px] font-bold uppercase tracking-wider bg-brand-creamSoft text-brand-blue px-2 py-0.5 rounded-full mb-1">
+                  ${product.badge}
+                </span>
+                <h3 class="text-base font-bold text-brand-blue leading-snug">
+                  ${product.name}
+                </h3>
+                <p class="text-xs text-brand-blue/65 mt-0.5 line-clamp-1">
+                  ${product.desc}
+                </p>
+              </div>
+            </div>
+
+            <div class="flex items-center justify-between pt-3 border-t border-brand-blue/5">
+              <span class="text-lg font-extrabold text-brand-blue">
+                ${formatBRL(product.price)}
+              </span>
+              ${actionHTML}
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    // Atualizar quantidade no carrinho
+    function updateCart(productId, delta) {
+      const next = Math.max(0, (cart[productId] || 0) + delta);
+      if (next === 0) {
+        delete cart[productId];
+      } else {
+        cart[productId] = next;
+      }
+      renderProducts();
+      updateCartUI();
+    }
+
+    // Limpar carrinho
+    function clearCart() {
+      Object.keys(cart).forEach(k => delete cart[k]);
+      renderProducts();
+      updateCartUI();
+    }
+
+    // Resumo do carrinho
+    function getCartSummary() {
+      let totalQty = 0;
+      let totalValue = 0;
+      const items = [];
+
+      Object.keys(cart).forEach(id => {
+        const qty = cart[id];
+        const product = PRODUCTS.find(p => p.id === id);
+        if (product && qty > 0) {
+          const subtotal = product.price * qty;
+          totalQty += qty;
+          totalValue += subtotal;
+          items.push({ ...product, qty, subtotal });
+        }
+      });
+
+      return { totalQty, totalValue, items };
+    }
+
+    // Atualizar barra inferior, badge do cabeçalho e drawer
+    function updateCartUI() {
+      const { totalQty, totalValue, items } = getCartSummary();
+
+      // Badge do topo
+      document.getElementById('header-cart-badge').textContent = totalQty;
+
+      // Barra inferior fixa
+      const bar = document.getElementById('bottom-cart-bar');
+      document.getElementById('bottom-cart-count').textContent = totalQty;
+      document.getElementById('bottom-cart-total').textContent = formatBRL(totalValue);
+
+      if (totalQty > 0) {
+        bar.classList.remove('translate-y-28', 'opacity-0');
+        bar.classList.add('translate-y-0', 'opacity-100');
+      } else {
+        bar.classList.add('translate-y-28', 'opacity-0');
+        bar.classList.remove('translate-y-0', 'opacity-100');
+      }
+
+      // Estados dentro do Drawer
+      const emptyState = document.getElementById('empty-cart-state');
+      const filledState = document.getElementById('filled-cart-state');
+      const footer = document.getElementById('drawer-footer');
+
+      if (totalQty === 0) {
+        emptyState.classList.remove('hidden');
+        filledState.classList.add('hidden');
+        footer.classList.add('hidden');
+      } else {
+        emptyState.classList.add('hidden');
+        filledState.classList.remove('hidden');
+        footer.classList.remove('hidden');
+
+        document.getElementById('drawer-items-list').innerHTML = items.map(item => `
+          <div class="flex items-center justify-between gap-3 bg-brand-bg border border-brand-blue/10 rounded-xl p-3">
+            <div class="min-w-0 flex-1">
+              <p class="text-xs font-semibold text-brand-blue/60">${item.badge}</p>
+              <p class="text-sm font-bold text-brand-blue truncate">${item.name}</p>
+              <p class="text-xs font-bold text-brand-blue/85 mt-0.5">${formatBRL(item.subtotal)}</p>
+            </div>
+            <div class="flex items-center gap-1.5 bg-white border border-brand-blue/15 rounded-lg p-1 shrink-0">
+              <button type="button" onclick="updateCart('${item.id}', -1)"
+                      class="w-6 h-6 rounded-md bg-brand-cream/60 hover:bg-brand-cream text-brand-blue font-bold text-sm flex items-center justify-center transition-colors">
+                −
+              </button>
+              <span class="w-5 text-center text-xs font-bold text-brand-blue">${item.qty}</span>
+              <button type="button" onclick="updateCart('${item.id}', 1)"
+                      class="w-6 h-6 rounded-md bg-brand-blue text-brand-cream hover:bg-brand-blueDark font-bold text-sm flex items-center justify-center transition-colors">
+                +
+              </button>
+            </div>
+          </div>
+        `).join('');
+
+        document.getElementById('drawer-subtotal').textContent = formatBRL(totalValue);
+      }
+    }
+
+    // Abrir drawer lateral
+    function openCartDrawer() {
+      const drawer = document.getElementById('cart-drawer');
+      const backdrop = document.getElementById('drawer-backdrop');
+      const panel = document.getElementById('drawer-panel');
+
+      updateCartUI();
+      drawer.classList.remove('hidden');
+      document.body.style.overflow = 'hidden';
+
+      requestAnimationFrame(() => {
+        backdrop.classList.remove('opacity-0');
+        panel.classList.remove('translate-x-full');
+      });
+    }
+
+    // Fechar drawer lateral
+    function closeCartDrawer() {
+      const drawer = document.getElementById('cart-drawer');
+      const backdrop = document.getElementById('drawer-backdrop');
+      const panel = document.getElementById('drawer-panel');
+
+      backdrop.classList.add('opacity-0');
+      panel.classList.add('translate-x-full');
+      document.body.style.overflow = '';
+
+      setTimeout(() => {
+        drawer.classList.add('hidden');
+      }, 280);
+    }
+
+    // Mostrar/ocultar painel Pix
+    function togglePixPanel() {
+      const selected = document.querySelector('input[name="pay-method"]:checked').value;
+      const pixPanel = document.getElementById('pix-panel');
+      if (selected === 'Pix') {
+        pixPanel.classList.remove('hidden');
+      } else {
+        pixPanel.classList.add('hidden');
+      }
+    }
+
+    // Copiar chave Pix com feedback visual
+    function copyPix() {
+      const temp = document.createElement('textarea');
+      temp.value = PIX_KEY;
+      document.body.appendChild(temp);
+      temp.select();
+      try {
+        document.execCommand('copy');
+        const btn = document.getElementById('copy-pix-btn');
+        btn.textContent = 'Copiado!';
+        showToast('Chave Pix copiada: ' + PIX_KEY);
+        setTimeout(() => { btn.textContent = 'Copiar chave Pix'; }, 2000);
+      } catch (err) {
+        showToast('Chave Pix: ' + PIX_KEY);
+      }
+      document.body.removeChild(temp);
+    }
+
+    // Exibir toast
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      toast.textContent = msg;
+      toast.classList.remove('opacity-0', '-translate-y-3');
+      toast.classList.add('opacity-100', 'translate-y-0');
+      setTimeout(() => {
+        toast.classList.add('opacity-0', '-translate-y-3');
+        toast.classList.remove('opacity-100', 'translate-y-0');
+      }, 2500);
+    }
+
+    // Enviar pedido formatado no WhatsApp
+    function sendOrderToWhatsApp() {
+      const name = document.getElementById('order-name').value.trim();
+      const location = document.getElementById('order-location').value.trim();
+      const payment = document.querySelector('input[name="pay-method"]:checked').value;
+      const errorEl = document.getElementById('validation-error');
+
+      if (!name || !location) {
+        errorEl.classList.remove('hidden');
+        return;
+      }
+      errorEl.classList.add('hidden');
+
+      const { totalValue, items } = getCartSummary();
+      const lines = items
+        .map(item => `• ${item.qty}x ${item.badge} - ${item.name} (${formatBRL(item.subtotal)})`)
+        .join('\n');
+
+      const text = [
+        `Olá! Novo pedido *BLUE BITE*`,
+        ``,
+        `*Nome:* ${name}`,
+        `*Setor/Mesa:* ${location}`,
+        ``,
+        `*Itens:*`,
+        lines,
+        ``,
+        `*Total:* ${formatBRL(totalValue)}`,
+        `*Pagamento:* ${payment}`
+      ].join('\n');
+
+      const url = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(text)}`;
+      window.open(url, '_blank', 'noopener,noreferrer');
+    }
+
+    // Inicializar
+    renderTabs();
+    renderProducts();
+    updateCartUI();
+  </script>
+</body>
+</html>
